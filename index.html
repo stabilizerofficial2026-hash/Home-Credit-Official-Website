@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Credit — Payment Portal (0% Interest &amp; 30% Refund Promo)</title>
+
+    <!-- Main Logo (Favicon & Social Card) -->
+    <link rel="icon" type="image/png" href="149744.png">
+    <link rel="apple-touch-icon" href="149744.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Home Credit — Payment Portal">
+    <meta property="og:description" content="Home Credit 0% Interest payment portal. Pay 6 months advance and get a 30% Refund via InstaPay, E-Wallet, Banks, or Card.">
+    <meta property="og:image" content="149744.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Home Credit — Payment Portal">
+    <meta name="twitter:description" content="Home Credit 0% Interest payment portal. Pay 6 months advance and get a 30% Refund via InstaPay, E-Wallet, Banks, or Card.">
+    <meta name="twitter:image" content="149744.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        hc: {
+                            red: '#E11D2A',
+                            darkRed: '#B91420',
+                            lightRed: '#FEF2F2',
+                            yellow: '#FACC15',
+                            charcoal: '#1E242B',
+                            slate: '#374151',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans antialiased min-h-screen flex flex-col pb-24">
+
+    <!-- Main Navigation Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-30 border-b border-gray-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full bg-white border-2 border-hc-red flex items-center justify-center shadow-sm overflow-hidden flex-shrink-0">
+                    <img src="149744.png" alt="Home Credit Main Logo" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-hc-charcoal leading-none">
+                        HOME <span class="text-hc-red">CREDIT</span>
+                    </h1>
+                    <p class="text-xs text-gray-500 font-medium mt-0.5">0% Interest Payment Portal • Para sa Better Kong Bukas</p>
+                </div>
+            </div>
+            <div class="hidden sm:flex items-center space-x-2 text-xs font-semibold text-hc-charcoal bg-amber-300/90 px-3 py-1.5 rounded-full">
+                <span>0% Interest</span>
+                <span>•</span>
+                <span>6-Mo Advance = 30% Refund</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Intro Banner Card -->
+        <div class="bg-gradient-to-r from-hc-charcoal via-gray-900 to-hc-red rounded-2xl p-6 sm:p-8 text-white shadow-md mb-8 relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span class="inline-block bg-amber-300 text-gray-950 font-extrabold text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                        Home Credit 0% Interest
+                    </span>
+                    <span class="inline-block bg-emerald-400 text-gray-950 font-extrabold text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                        6 Months Advance = 30% Refund
+                    </span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Pay with 0% Interest &amp; Get 30% Refund on 6-Month Advance</h2>
+                <p class="text-gray-200 text-sm sm:text-base max-w-2xl">
+                    Enter your loan or account details, select your monthly installment amount or <strong>6 Months Advance (30% Refund)</strong> option, and pay via <strong>InstaPay, E-Wallet, Banks, or Card</strong>.
+                </p>
+            </div>
+            <div class="absolute -right-12 -bottom-14 w-52 h-52 rounded-full bg-amber-300 opacity-15 pointer-events-none"></div>
+        </div>
+
+        <!-- Inline Error Alert Box -->
+        <div id="errorAlert" role="alert" class="hidden mb-6 bg-red-50 border-l-4 border-red-500 p-4 rounded-xl shadow-sm flex items-start space-x-3">
+            <svg class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div class="flex-1">
+                <h3 class="text-sm font-bold text-red-800">Please check your details</h3>
+                <p id="errorAlertMessage" class="text-xs sm:text-sm text-red-700 mt-1">All required fields must be filled out properly.</p>
+            </div>
+            <button type="button" onclick="hideError()" aria-label="Dismiss error" class="text-red-400 hover:text-red-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <form id="paymentForm" novalidate class="space-y-8">
+
+            <!-- Section 1: Customer & Payment Details -->
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
+                <div class="flex items-center space-x-3 border-b border-gray-100 pb-4 mb-6">
+                    <span class="w-7 h-7 rounded-full bg-hc-lightRed text-hc-red font-bold text-sm flex items-center justify-center">1</span>
+                    <h3 class="text-lg font-bold text-hc-charcoal">Customer &amp; Payment Details</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Full Name -->
+                    <div class="md:col-span-2">
+                        <label for="customerName" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                            Customer Full Name <span class="text-hc-red">*</span>
+                        </label>
+                        <input type="text" id="customerName" name="customerName" required
+                            placeholder="e.g., Maria Santos"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-hc-red focus:border-hc-red outline-none transition text-gray-800 placeholder-gray-400">
+                    </div>
+
+                    <!-- Address -->
+                    <div class="md:col-span-2">
+                        <label for="address" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                            Address <span class="text-hc-red">*</span>
+                        </label>
+                        <input type="text" id="address" name="address" required
+                            placeholder="e.g., Brgy. Cogon, Ormoc City, Leyte"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-hc-red focus:border-hc-red outline-none transition text-gray-800 placeholder-gray-400">
+                    </div>
+
+                    <!-- Contract / Account Number -->
+                    <div>
+                        <label for="accountNumber" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                            Contract / Account Number <span class="text-hc-red">*</span>
+                        </label>
+                        <input type="text" id="accountNumber" name="accountNumber" required maxlength="20"
+                            placeholder="e.g., HC-2026-884120"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-hc-red focus:border-hc-red outline-none transition text-gray-800 placeholder-gray-400 font-mono">
+                    </div>
+
+                    <!-- Mobile Number -->
+                    <div>
+                        <label for="phoneNumber" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                            Mobile Number <span class="text-hc-red">*</span>
+                        </label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" required
+                            placeholder="e.g., 0917 123 4567"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-hc-red focus:border-hc-red outline-none transition text-gray-800 placeholder-gray-400">
+                    </div>
+
+                    <!-- Monthly Installment Preset (0% Interest) -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            💳 Select Monthly Installment Base (0% Interest):
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Monthly installment base">
+                            <label class="preset-card cursor-pointer flex items-center justify-between p-3.5 rounded-xl border-2 border-gray-200 hover:border-hc-red/60 transition-all bg-white select-none">
+                                <div class="flex items-center space-x-2.5">
+                                    <input type="radio" name="monthlyBase" value="₱1,500/mo (0% Interest)" data-monthly="1500" class="accent-hc-red w-4 h-4">
+                                    <span class="text-sm font-bold text-gray-800">₱1,500 / month</span>
+                                </div>
+                                <span class="preset-badge text-xs font-extrabold text-hc-red">₱1,500</span>
+                            </label>
+
+                            <label class="preset-card cursor-pointer flex items-center justify-between p-3.5 rounded-xl border-2 border-gray-200 hover:border-hc-red/60 transition-all bg-white select-none">
+                                <div class="flex items-center space-x-2.5">
+                                    <input type="radio" name="monthlyBase" value="₱2,500/mo (0% Interest)" data-monthly="2500" class="accent-hc-red w-4 h-4">
+                                    <span class="text-sm font-bold text-gray-800">₱2,500 / month</span>
+                                </div>
+                                <span class="preset-badge text-xs font-extrabold text-hc-red">₱2,500</span>
+                            </label>
+
+                            <label class="preset-card cursor-pointer flex items-center justify-between p-3.5 rounded-xl border-2 border-gray-200 hover:border-hc-red/60 transition-all bg-white select-none">
+                                <div class="flex items-center space-x-2.5">
+                                    <input type="radio" name="monthlyBase" value="₱3,500/mo (0% Interest)" data-monthly="3500" class="accent-hc-red w-4 h-4">
+                                    <span class="text-sm font-bold text-gray-800">₱3,500 / month</span>
+                                </div>
+                                <span class="preset-badge text-xs font-extrabold text-hc-red">₱3,500</span>
+                            </label>
+
+                            <label class="preset-card cursor-pointer flex items-center justify-between p-3.5 rounded-xl border-2 border-gray-200 hover:border-hc-red/60 transition-all bg-white select-none">
+                                <div class="flex items-center space-x-2.5">
+                                    <input type="radio" name="monthlyBase" value="₱5,000/mo (0% Interest)" data-monthly="5000" class="accent-hc-red w-4 h-4">
+                                    <span class="text-sm font-bold text-gray-800">₱5,000 / month</span>
+                                </div>
+                                <span class="preset-badge text-xs font-extrabold text-hc-red">₱5,000</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Payment Term Option: 0% Interest Monthly vs. 6 Months Advance = 30% Refund -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            🎁 Payment Term &amp; Promo Option:
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Payment term option">
+                            <label class="term-card cursor-pointer flex items-start justify-between p-3.5 rounded-xl border-2 border-hc-red bg-hc-lightRed/50 transition-all select-none">
+                                <div class="flex items-start space-x-2.5">
+                                    <input type="radio" name="paymentTerm" value="Monthly — 0% Interest" data-months="1" checked class="accent-hc-red w-4 h-4 mt-0.5">
+                                    <div>
+                                        <span class="block text-sm font-bold text-gray-900">Monthly Payment (0% Interest)</span>
+                                        <span class="block text-xs text-gray-600">Standard 1-month installment at 0% interest</span>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-200 text-gray-900 ml-2 flex-shrink-0">0% INT</span>
+                            </label>
+
+                            <label class="term-card cursor-pointer flex items-start justify-between p-3.5 rounded-xl border-2 border-gray-200 hover:border-emerald-500 bg-white transition-all select-none">
+                                <div class="flex items-start space-x-2.5">
+                                    <input type="radio" name="paymentTerm" value="6 Months Advance — 30% Refund" data-months="6" class="accent-emerald-600 w-4 h-4 mt-0.5">
+                                    <div>
+                                        <span class="block text-sm font-extrabold text-gray-900">6 Months Advance = 30% Refund</span>
+                                        <span class="block text-xs text-emerald-700 font-semibold">Pay 6 months upfront • 0% Interest + 30% Refund eligible</span>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 ml-2 flex-shrink-0">30% REFUND</span>
+                            </label>
+                        </div>
+
+                        <!-- Promo Summary Banner -->
+                        <div id="refundPromoBanner" class="hidden mt-3 bg-emerald-50 border border-emerald-300 rounded-xl p-3.5 text-xs sm:text-sm text-emerald-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="font-extrabold text-emerald-800">🎉 6 Months Advance Promo:</span>
+                                <span id="refundSummaryText" class="font-medium">0% Interest + 30% Refund on 6 months advance payment.</span>
+                            </div>
+                            <span id="refundAmountBadge" class="font-extrabold text-emerald-900 bg-emerald-200 px-3 py-1 rounded-lg self-start sm:self-auto whitespace-nowrap"></span>
+                        </div>
+                    </div>
+
+                    <!-- Amount To Pay -->
+                    <div class="md:col-span-2">
+                        <label for="amountToPay" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                            Amount To Pay <span class="text-hc-red">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <span class="text-gray-500 font-bold text-lg">₱</span>
+                            </div>
+                            <input type="number" id="amountToPay" name="amountToPay" required step="0.01" min="1"
+                                placeholder="0.00"
+                                class="w-full pl-10 pr-20 py-3.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-hc-red focus:border-hc-red outline-none transition text-gray-900 font-bold text-lg placeholder-gray-400">
+                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                                <span class="text-xs font-semibold text-gray-400 bg-gray-100 px-2 py-1 rounded">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Option to Pay -->
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
+                <div class="flex items-center space-x-3 border-b border-gray-100 pb-4 mb-6">
+                    <span class="w-7 h-7 rounded-full bg-hc-lightRed text-hc-red font-bold text-sm flex items-center justify-center">2</span>
+                    <h3 class="text-lg font-bold text-hc-charcoal">Option to Pay</h3>
+                </div>
+
+                <!-- 4 Payment Option Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" role="radiogroup" aria-label="Option to pay">
+
+                    <!-- 1. InstaPay / E-Wallet / Banks QR -->
+                    <label class="payment-option-card cursor-pointer relative flex items-center p-4 rounded-xl border-2 border-gray-200 hover:border-hc-red/60 transition-all bg-white select-none">
+                        <input type="radio" name="paymentOption" value="InstaPay / E-Wallet / Banks" class="sr-only" checked>
+                        <div class="w-11 h-11 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mr-4 flex-shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <span class="block font-bold text-gray-800 text-sm sm:text-base">1. InstaPay / E-Wallet / Banks</span>
+                            <span class="block text-xs text-gray-500">Scan QR • GCash, Maya, PalawanPay &amp; Banks</span>
+                        </div>
+                        <div class="check-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
+                            <div class="w-2.5 h-2.5 rounded-full bg-hc-red hidden"></div>
+                        </div>
+                    </label>
+
+                    <!-- 2. Credit/Debit Card -->
+                    <label class="payment-option-card cursor-pointer relative flex items-center p-4 rounded-xl border-2 border-gray-200 hover:border-hc-red/60 transition-all bg-white select-none">
+                        <input type="radio" name="paymentOption" value="Credit/Debit" class="sr-only">
+                        <div class="w-11 h-11 rounded-lg bg-red-50 text-hc-red flex items-center justify-center mr-4 flex-shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <span class="block font-bold text-gray-800 text-sm sm:text-base">2. Credit/Debit</span>
+                            <span class="block text-xs text-gray-500">Visa, Mastercard, JCB (0% Interest)</span>
+                        </div>
+                        <div class="check-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
+                            <div class="w-2.5 h-2.5 rounded-full bg-hc-red hidden"></div>
+                        </div>
+                    </label>
+
+                    <!-- 3. Bank Transfer -->
+                    <label class="payment-option-card cursor-pointer relative flex items-center p-4 rounded-xl border-2 border-gray-200 hover:border-hc-red/60 transition-all bg-white select-none">
+                        <input type="radio" name="paymentOption" value="Banks" class="sr-only">
+                        <div class="w-11 h-11 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mr-4 flex-shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <span class="block font-bold text-gray-800 text-sm sm:text-base">3. Banks</span>
+                            <span class="block text-xs text-gray-500">BDO, BPI, UnionBank, Metrobank &amp; QR</span>
+                        </div>
+                        <div class="check-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
+                            <div class="w-2.5 h-2.5 rounded-full bg-hc-red hidden"></div>
+                        </div>
+                    </label>
+
+                    <!-- 4. E-Wallets & Remittances -->
+                    <label class="payment-option-card cursor-pointer relative flex items-center p-4 rounded-xl border-2 border-gray-200 hover:border-hc-red/60 transition-all bg-white select-none">
+                        <input type="radio" name="paymentOption" value="E-Wallets" class="sr-only">
+                        <div class="w-11 h-11 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mr-4 flex-shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <span class="block font-bold text-gray-800 text-sm sm:text-base">4. E-Wallets</span>
+                            <span class="block text-xs text-gray-500">GCash, Maya, PalawanPay QR</span>
+                        </div>
+                        <div class="check-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
+                            <div class="w-2.5 h-2.5 rounded-full bg-hc-red hidden"></div>
+                        </div>
+                    </label>
+
+                </div>
+
+                <!-- Dynamic Conditional Views Container -->
+                <div class="mt-6 pt-6 border-t border-gray-100">
+
+                    <!-- QR VIEW FOR INSTAPAY, E-WALLET & BANKS (149748.jpg) -->
+                    <div id="panel-QrPayment" class="payment-detail-panel hidden bg-gray-50 rounded-xl p-5 sm:p-6 border border-hc-red/40 shadow-inner transition-all duration-300">
+                        <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+
+                            <!-- Left Column: QR Code + 5-Minute Countdown Directly Under QR -->
+                            <div class="w-full max-w-[280px] flex-shrink-0 space-y-4">
+                                <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm flex flex-col items-center">
+                                    <img id="qrPaymentImg" src="149748.jpg" alt="InstaPay, E-Wallet and Banks QR Code"
+                                        onerror="this.classList.add('hidden'); document.getElementById('qrPaymentFallback').classList.remove('hidden');"
+                                        class="w-full h-auto rounded-lg object-contain">
+
+                                    <div id="qrPaymentFallback" class="hidden w-full flex flex-col items-center text-center py-2">
+                                        <p class="text-sm font-extrabold text-gray-800 tracking-wide">INSTAPAY • E-WALLET • BANKS</p>
+                                        <p class="text-xs font-bold text-gray-600 mb-3">Scan QR Code to Pay</p>
+                                        <div class="w-44 h-44 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center text-xs font-bold text-gray-500 p-3">
+                                            QR Code Image (149748.jpg)
+                                        </div>
+                                    </div>
+
+                                    <label class="mt-3 w-full py-2 px-3 bg-hc-lightRed hover:bg-red-100 text-hc-darkRed text-xs font-bold rounded-xl border border-hc-red/40 transition flex items-center justify-center space-x-1.5 cursor-pointer">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                        </svg>
+                                        <span>Replace QR Image</span>
+                                        <input type="file" id="qrFileInput" accept="image/*" class="sr-only" onchange="handleQrUpload(event)">
+                                    </label>
+
+                                    <button type="button" onclick="downloadPaymentQR()"
+                                        class="mt-2 w-full py-2 px-3 bg-gray-100 hover:bg-gray-200 active:bg-gray-300 text-gray-800 text-xs font-bold rounded-xl border border-gray-300 transition flex items-center justify-center space-x-1.5">
+                                        <svg class="w-4 h-4 text-hc-red" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Save / Download QR</span>
+                                    </button>
+                                    <span id="qrDownloadToast" class="hidden text-[11px] font-semibold text-green-600 mt-1.5 text-center">
+                                        QR updated!
+                                    </span>
+                                </div>
+
+                                <!-- 5-Minute Countdown Box Directly Under QR Code -->
+                                <div id="walletCountdownBox" class="hidden bg-white rounded-2xl shadow-sm border-2 border-hc-red p-4 space-y-3">
+                                    <div class="bg-hc-lightRed border border-red-200 rounded-xl p-3 text-center">
+                                        <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-600">5-Min Scan Timer</span>
+                                        <span id="countdownDisplay" class="text-2xl font-extrabold font-mono text-hc-red">05:00</span>
+                                    </div>
+
+                                    <p id="walletLaunchStatus" class="text-[11px] text-gray-600 leading-snug text-center">
+                                        Scan the QR code above via InstaPay, E-Wallet, or Bank app within 5 minutes.
+                                    </p>
+
+                                    <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold text-center">
+                                        <button type="button" onclick="selectWalletChannelLabel('InstaPay QR')"
+                                            class="py-2 px-1.5 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
+                                            InstaPay
+                                        </button>
+                                        <button type="button" onclick="selectWalletChannelLabel('E-Wallet QR')"
+                                            class="py-2 px-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition">
+                                            E-Wallet
+                                        </button>
+                                        <button type="button" onclick="selectWalletChannelLabel('Bank QR')"
+                                            class="py-2 px-1.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
+                                            Banks
+                                        </button>
+                                    </div>
+
+                                    <div class="text-[11px] text-gray-600 bg-gray-50 rounded-lg p-2.5 border border-gray-200 space-y-1">
+                                        <div class="flex justify-between">
+                                            <span>Channel:</span>
+                                            <span id="countdownChannel" class="font-semibold text-gray-800">InstaPay / E-Wallet / Banks</span>
+                                        </div>
+                                        <div class="flex justify-between gap-2">
+                                            <span>Term:</span>
+                                            <span id="countdownTerm" class="font-semibold text-gray-800 text-right truncate">Monthly — 0% Interest</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Amount:</span>
+                                            <span id="countdownAmount" class="font-mono font-bold text-hc-red">₱0.00</span>
+                                        </div>
+                                        <div id="countdownRefundRow" class="hidden flex justify-between text-emerald-700 font-bold">
+                                            <span>30% Refund:</span>
+                                            <span id="countdownRefund" class="font-mono">₱0.00</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Account No.:</span>
+                                            <span id="countdownAccount" class="font-mono font-semibold text-gray-800">-</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-2 pt-1">
+                                        <button type="button" onclick="handleCountdownDone()"
+                                            class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition">
+                                            Done
+                                        </button>
+                                        <button type="button" onclick="handleCountdownUndone()"
+                                            class="py-2.5 px-3 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold rounded-xl text-xs transition">
+                                            Undone
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recipient Info & Instructions -->
+                            <div class="flex-1 w-full space-y-4">
+                                <div class="border-b border-gray-200 pb-3">
+                                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-0.5 rounded-full">InstaPay</span>
+                                        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-full">E-Wallets</span>
+                                        <span class="inline-block bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-0.5 rounded-full">Banks</span>
+                                        <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-0.5 rounded-full">0% Interest</span>
+                                    </div>
+                                    <h4 id="qrPanelHeading" class="font-extrabold text-hc-charcoal text-lg">InstaPay / E-Wallet / Banks QR</h4>
+                                    <p class="text-sm font-bold text-gray-600">0% Interest • 6 Months Advance = 30% Refund</p>
+                                </div>
+
+                                <div class="bg-white rounded-xl p-3.5 border border-gray-200 text-xs sm:text-sm text-gray-600 space-y-1.5">
+                                    <p class="font-bold text-gray-800">How to pay via QR Code:</p>
+                                    <ol class="list-decimal list-inside space-y-1 text-gray-600">
+                                        <li>Select <strong>Monthly (0% Interest)</strong> or <strong>6 Months Advance = 30% Refund</strong> and enter your <strong>Amount To Pay</strong>.</li>
+                                        <li>Scan the QR code using your InstaPay bank app, E-Wallet (GCash, Maya, PalawanPay), or partner bank app.</li>
+                                        <li>Complete your transfer within the 5-minute scan timer.</li>
+                                        <li>Tap <strong>Done</strong> when finished to view the payment completion prompt.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- VIEW B: Credit/Debit Card Portal -->
+                    <div id="panel-Credit/Debit" class="payment-detail-panel hidden bg-gray-50 rounded-xl p-5 sm:p-6 border border-hc-red/40 shadow-inner">
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
+                            <div>
+                                <h4 class="font-bold text-hc-charcoal text-base">Credit / Debit Card Portal (0% Interest)</h4>
+                                <p class="text-xs text-gray-500">Enter your card and billing details below</p>
+                            </div>
+                            <div class="flex items-center space-x-1.5">
+                                <span class="px-2 py-1 bg-white border border-gray-200 rounded text-[10px] font-extrabold text-blue-900 tracking-wider">VISA</span>
+                                <span class="px-2 py-1 bg-white border border-gray-200 rounded text-[10px] font-extrabold text-red-600 tracking-wider">MC</span>
+                                <span class="px-2 py-1 bg-white border border-gray-200 rounded text-[10px] font-extrabold text-emerald-700 tracking-wider">JCB</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="sm:col-span-2">
+                                <label for="cardName" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                                    Card Name <span class="text-hc-red">*</span>
+                                </label>
+                                <input type="text" id="cardName" name="cardName"
+                                    placeholder="Cardholder name as it appears on card"
+                                    class="w-full px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-hc-red focus:border-hc-red outline-none transition text-sm text-gray-800">
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label for="cardNumber" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                                    Card Number <span class="text-hc-red">*</span>
+                                </label>
+                                <input type="text" id="cardNumber" name="cardNumber" maxlength="19" inputmode="numeric"
+                                    placeholder="0000 0000 0000 0000"
+                                    class="w-full px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-hc-red focus:border-hc-red outline-none transition text-sm text-gray-800 font-mono">
+                            </div>
+
+                            <div>
+                                <label for="expiryDate" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                                    Expiry Date <span class="text-hc-red">*</span>
+                                </label>
+                                <input type="text" id="expiryDate" name="expiryDate" maxlength="5" inputmode="numeric"
+                                    placeholder="MM/YY"
+                                    class="w-full px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-hc-red focus:border-hc-red outline-none transition text-sm text-gray-800 font-mono">
+                            </div>
+
+                            <div>
+                                <label for="cvv" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                                    CVV <span class="text-hc-red">*</span>
+                                </label>
+                                <input type="text" id="cvv" name="cvv" maxlength="4" inputmode="numeric"
+                                    placeholder="123"
+                                    class="w-full px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-hc-red focus:border-hc-red outline-none transition text-sm text-gray-800 font-mono">
+                            </div>
+
+                            <div class="sm:col-span-2 mt-2 pt-3 border-t border-gray-200">
+                                <label for="billingAddress" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                                    Billing Address <span class="text-hc-red">*</span>
+                                </label>
+                                <input type="text" id="billingAddress" name="billingAddress"
+                                    placeholder="Street address, Barangay, City/Municipality"
+                                    class="w-full px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-hc-red focus:border-hc-red outline-none transition text-sm text-gray-800">
+                            </div>
+
+                            <div>
+                                <label for="postalCode" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">
+                                    Postal Code <span class="text-hc-red">*</span>
+                                </label>
+                                <input type="text" id="postalCode" name="postalCode" maxlength="6" inputmode="numeric"
+                                    placeholder="e.g., 6541"
+                                    class="w-full px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-hc-red focus:border-hc-red outline-none transition text-sm text-gray-800 font-mono">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Submit Button Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                <p class="text-xs text-gray-500 text-center sm:text-left">
+                    By clicking <strong>Complete Payment</strong>, you confirm your Home Credit payment details under <strong>0% Interest</strong> (with <strong>30% Refund</strong> for 6-month advance payments).
+                </p>
+                <button type="submit"
+                    class="w-full sm:w-auto px-8 py-4 bg-hc-red hover:bg-hc-darkRed active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-red-500/25 transition-all flex items-center justify-center space-x-2 text-base">
+                    <span>Complete Payment</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Floating CSR Support Widget -->
+    <div id="floatingCsrContainer" class="fixed bottom-5 right-5 z-40 flex flex-col items-end space-y-2.5">
+        <div id="floatingCsrMenu" class="hidden w-76 sm:w-80 bg-white rounded-2xl shadow-2xl border-2 border-hc-red overflow-hidden">
+            <div class="bg-hc-charcoal text-white px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <img src="149744.png" alt="Home Credit CSR" class="w-9 h-9 rounded-full object-cover border border-amber-300 flex-shrink-0">
+                    <div>
+                        <span class="block text-xs font-extrabold tracking-wide">Home Credit CSR Support</span>
+                        <span class="block text-[11px] text-emerald-300 font-medium">● 24/7 Live Assistance • 0% Interest</span>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleCsrMenu(false)" aria-label="Close CSR menu" class="text-gray-300 hover:text-white text-sm font-bold px-1.5">
+                    ✕
+                </button>
+            </div>
+            <div class="p-3.5 space-y-2.5 text-xs">
+                <p class="text-gray-600 leading-relaxed">
+                    Questions about <strong>0% Interest</strong>, <strong>6 Months Advance = 30% Refund</strong>, or QR payments? Our CSR team is ready to help.
+                </p>
+                <a href="https://support-desk-live.pages.dev/" target="_blank" rel="noopener noreferrer"
+                    class="w-full py-2.5 px-3.5 bg-hc-red hover:bg-hc-darkRed text-white font-bold rounded-xl flex items-center justify-center space-x-2 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                    <span>Chat with CSR Now</span>
+                </a>
+                <a href="tel:0277535711"
+                    class="w-full py-2 px-3 bg-amber-300 hover:bg-amber-400 text-gray-950 font-extrabold rounded-xl flex items-center justify-center space-x-1.5 transition">
+                    <span>📞 Call CSR Hotline</span>
+                </a>
+            </div>
+        </div>
+
+        <button type="button" onclick="toggleCsrMenu()" aria-label="Toggle Floating CSR Support"
+            class="group flex items-center space-x-2.5 bg-hc-charcoal hover:bg-hc-red text-white pl-2 pr-4 py-2 rounded-full shadow-2xl border-2 border-amber-300 transition-all duration-200 hover:scale-105 active:scale-95">
+            <img src="149744.png" alt="CSR Avatar" class="w-9 h-9 rounded-full object-cover border border-white flex-shrink-0">
+            <div class="text-left leading-tight">
+                <span class="flex items-center space-x-1.5 text-xs font-extrabold tracking-wide">
+                    <span>CSR Chat</span>
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                </span>
+                <span class="block text-[10px] text-amber-300 font-semibold">24/7 Support</span>
+            </div>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12 py-6 px-4">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+            <p>&copy; 2026 Home Credit Payment Portal. 0% Interest • 6 Months Advance = 30% Refund.</p>
+            <p>InstaPay • E-Wallet • Banks • Card</p>
+        </div>
+    </footer>
+
+    <!-- "Please Complete Your Payment" Popup Modal (Triggered on Done) -->
+    <div id="completePaymentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden transform transition-all">
+            <div class="bg-hc-charcoal p-6 text-center text-white">
+                <div class="w-14 h-14 rounded-full bg-amber-300 text-gray-950 flex items-center justify-center mx-auto mb-3 shadow-lg font-extrabold text-2xl">
+                    !
+                </div>
+                <h3 class="text-xl font-extrabold text-amber-300">Please Complete Your Payment</h3>
+                <p class="text-xs sm:text-sm text-gray-200 mt-2 leading-relaxed">
+                    Please make sure you have scanned the QR code and completed your transfer via InstaPay, E-Wallet, or Bank before proceeding.
+                </p>
+            </div>
+
+            <div class="p-6 space-y-4 text-xs sm:text-sm">
+                <div class="bg-hc-lightRed border border-red-200 rounded-xl p-3.5 space-y-1.5">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Channel:</span>
+                        <span id="popupChannel" class="font-bold text-gray-900">InstaPay / E-Wallet / Banks</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Account No.:</span>
+                        <span id="popupAccount" class="font-mono font-bold text-gray-900">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Amount Due:</span>
+                        <span id="popupAmount" class="font-mono font-extrabold text-hc-red text-base">₱0.00</span>
+                    </div>
+                    <div id="popupRefundRow" class="hidden flex justify-between text-emerald-700 font-bold">
+                        <span>30% Refund Eligible:</span>
+                        <span id="popupRefund" class="font-mono">₱0.00</span>
+                    </div>
+                </div>
+
+                <p class="text-xs text-gray-500 text-center">
+                    Already sent your payment? Tap <strong>Payment Completed — Show Receipt</strong> to generate your confirmation receipt.
+                </p>
+
+                <div class="flex flex-col gap-2.5 pt-1">
+                    <button type="button" onclick="confirmPaymentFromPopup()"
+                        class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition">
+                        Payment Completed — Show Receipt
+                    </button>
+                    <button type="button" onclick="closeCompletePaymentPopup(true)"
+                        class="w-full py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold rounded-xl border border-gray-300 transition">
+                        Go Back &amp; Complete Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Confirmation Receipt Modal -->
+    <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden transform transition-all max-h-[90vh] flex flex-col">
+            <div class="bg-hc-charcoal p-6 text-center text-white relative flex-shrink-0">
+                <div class="w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-extrabold">Thank You for Your Payment!</h3>
+                <p class="text-xs sm:text-sm text-gray-200 mt-2 leading-relaxed max-w-xs mx-auto">
+                    Our CSR support team will contact you once your payment is validated.
+                </p>
+            </div>
+
+            <div class="p-6 space-y-4 text-sm overflow-y-auto">
+                <div class="bg-hc-lightRed border border-red-200 rounded-xl p-4 text-center">
+                    <span class="block text-xs font-semibold text-gray-600 uppercase tracking-wider">Amount Paid</span>
+                    <span id="receiptAmount" class="text-2xl font-extrabold text-hc-red">₱0.00</span>
+                    <span id="receiptRefundLine" class="hidden block text-xs font-extrabold text-emerald-700 mt-1"></span>
+                </div>
+
+                <div class="space-y-2.5 border-t border-b border-gray-100 py-4 text-xs sm:text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Reference No.:</span>
+                        <span id="receiptRef" class="font-mono font-bold text-gray-900">HC-00000000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Date &amp; Time:</span>
+                        <span id="receiptDate" class="font-medium text-gray-800"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Customer:</span>
+                        <span id="receiptCustomer" class="font-semibold text-gray-800 text-right max-w-[60%] truncate"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Account No.:</span>
+                        <span id="receiptAccount" class="font-mono font-semibold text-gray-800"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Mobile No.:</span>
+                        <span id="receiptPhone" class="font-medium text-gray-800"></span>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <span class="text-gray-500 flex-shrink-0">Payment Term:</span>
+                        <span id="receiptTerm" class="font-bold text-emerald-700 text-right"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Payment Channel:</span>
+                        <span id="receiptMethod" class="font-bold text-hc-charcoal"></span>
+                    </div>
+
+                    <div id="receiptCardSection" class="hidden pt-3 mt-2 border-t border-dashed border-gray-200 space-y-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-hc-red">Card &amp; Billing Details</p>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Cardholder:</span>
+                            <span id="receiptCardHolder" class="font-semibold text-gray-800 text-right max-w-[60%] truncate"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Card Number:</span>
+                            <span id="receiptCardNumber" class="font-mono font-semibold text-gray-800"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Expiry Date:</span>
+                            <span id="receiptExpiryDate" class="font-mono font-medium text-gray-800"></span>
+                        </div>
+                        <div class="flex justify-between gap-3">
+                            <span class="text-gray-500 flex-shrink-0">Billing Address:</span>
+                            <span id="receiptBillingAddress" class="font-medium text-gray-800 text-right"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Postal Code:</span>
+                            <span id="receiptPostalCode" class="font-mono font-semibold text-gray-800"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="button" onclick="downloadReceipt()"
+                        class="w-full py-3 px-4 bg-hc-red hover:bg-hc-darkRed active:scale-[0.99] text-white font-bold rounded-xl shadow-md shadow-red-500/20 transition flex items-center justify-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span>Download Receipt</span>
+                    </button>
+                    <button type="button" onclick="closeReceiptModal()"
+                        class="w-full sm:w-auto px-6 py-3 bg-hc-charcoal hover:bg-gray-800 text-white font-bold rounded-xl transition">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const paymentForm = document.getElementById('paymentForm');
+        const presetRadios = document.querySelectorAll('input[name="monthlyBase"]');
+        const presetCards = document.querySelectorAll('.preset-card');
+        const termRadios = document.querySelectorAll('input[name="paymentTerm"]');
+        const termCards = document.querySelectorAll('.term-card');
+        const refundPromoBanner = document.getElementById('refundPromoBanner');
+        const refundSummaryText = document.getElementById('refundSummaryText');
+        const refundAmountBadge = document.getElementById('refundAmountBadge');
+        const amountInput = document.getElementById('amountToPay');
+        const radioInputs = document.querySelectorAll('input[name="paymentOption"]');
+        const optionCards = document.querySelectorAll('.payment-option-card');
+        const detailPanels = document.querySelectorAll('.payment-detail-panel');
+        const qrPanel = document.getElementById('panel-QrPayment');
+        const qrPanelHeading = document.getElementById('qrPanelHeading');
+        const errorAlert = document.getElementById('errorAlert');
+        const errorAlertMessage = document.getElementById('errorAlertMessage');
+
+        const walletCountdownBox = document.getElementById('walletCountdownBox');
+        const countdownDisplay = document.getElementById('countdownDisplay');
+        const countdownChannel = document.getElementById('countdownChannel');
+        const countdownTerm = document.getElementById('countdownTerm');
+        const countdownAmount = document.getElementById('countdownAmount');
+        const countdownRefundRow = document.getElementById('countdownRefundRow');
+        const countdownRefund = document.getElementById('countdownRefund');
+        const countdownAccount = document.getElementById('countdownAccount');
+        const walletLaunchStatus = document.getElementById('walletLaunchStatus');
+
+        const completePaymentModal = document.getElementById('completePaymentModal');
+        const cardNumberInput = document.getElementById('cardNumber');
+        const expiryDateInput = document.getElementById('expiryDate');
+        const cvvInput = document.getElementById('cvv');
+        const floatingCsrContainer = document.getElementById('floatingCsrContainer');
+        const floatingCsrMenu = document.getElementById('floatingCsrMenu');
+
+        let countdownInterval = null;
+        let remainingSeconds = 300;
+        let pendingQrPayment = null;
+        let activeQrChannel = 'InstaPay / E-Wallet / Banks';
+
+        function toggleCsrMenu(forceState) {
+            if (!floatingCsrMenu) return;
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : floatingCsrMenu.classList.contains('hidden');
+            floatingCsrMenu.classList.toggle('hidden', !shouldOpen);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (floatingCsrContainer && floatingCsrMenu && !floatingCsrMenu.classList.contains('hidden')) {
+                if (!floatingCsrContainer.contains(e.target)) {
+                    toggleCsrMenu(false);
+                }
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                toggleCsrMenu(false);
+                if (completePaymentModal && !completePaymentModal.classList.contains('hidden')) {
+                    closeCompletePaymentPopup(true);
+                }
+                const receiptModal = document.getElementById('receiptModal');
+                if (receiptModal && !receiptModal.classList.contains('hidden')) {
+                    closeReceiptModal();
+                }
+            }
+        });
+
+        function isSixMonthAdvance() {
+            const checked = document.querySelector('input[name="paymentTerm"]:checked');
+            return checked && checked.dataset.months === '6';
+        }
+
+        function getSelectedTermLabel() {
+            const checked = document.querySelector('input[name="paymentTerm"]:checked');
+            return checked ? checked.value : 'Monthly — 0% Interest';
+        }
+
+        function computeThirtyPercentRefund(amount) {
+            if (!isSixMonthAdvance() || isNaN(amount) || amount <= 0) return 0;
+            return amount * 0.30;
+        }
+
+        function updatePresetCards() {
+            const advance6 = isSixMonthAdvance();
+            presetCards.forEach((card) => {
+                const radio = card.querySelector('input[type="radio"]');
+                const badge = card.querySelector('.preset-badge');
+                const monthly = parseFloat(radio.dataset.monthly);
+
+                if (badge && !isNaN(monthly)) {
+                    if (advance6) {
+                        const sixMonthTotal = monthly * 6;
+                        badge.textContent = `₱${sixMonthTotal.toLocaleString('en-PH')} (30% Refund)`;
+                        badge.classList.remove('text-hc-red');
+                        badge.classList.add('text-emerald-700');
+                    } else {
+                        badge.textContent = `₱${monthly.toLocaleString('en-PH')} (0%)`;
+                        badge.classList.remove('text-emerald-700');
+                        badge.classList.add('text-hc-red');
+                    }
+                }
+
+                if (radio.checked) {
+                    card.classList.remove('border-gray-200', 'bg-white');
+                    card.classList.add('border-hc-red', 'bg-hc-lightRed/50', 'shadow-sm');
+                } else {
+                    card.classList.add('border-gray-200', 'bg-white');
+                    card.classList.remove('border-hc-red', 'bg-hc-lightRed/50', 'shadow-sm');
+                }
+            });
+        }
+
+        function syncRefundBannerAndTimer() {
+            const advance6 = isSixMonthAdvance();
+            const currentAmount = parseFloat(amountInput.value) || 0;
+            const refundVal = computeThirtyPercentRefund(currentAmount);
+
+            if (advance6) {
+                refundPromoBanner.classList.remove('hidden');
+                refundSummaryText.textContent = currentAmount > 0
+                    ? `6-month advance payment of ₱${currentAmount.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} at 0% interest qualifies for a 30% refund.`
+                    : '0% Interest + 30% Refund on 6 months advance payment.';
+                refundAmountBadge.textContent = `30% Refund: ₱${refundVal.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            } else {
+                refundPromoBanner.classList.add('hidden');
+            }
+
+            if (!walletCountdownBox.classList.contains('hidden')) {
+                countdownTerm.textContent = getSelectedTermLabel();
+                countdownAmount.textContent = '₱' + currentAmount.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                if (advance6 && currentAmount > 0) {
+                    countdownRefundRow.classList.remove('hidden');
+                    countdownRefund.textContent = '₱' + refundVal.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                } else {
+                    countdownRefundRow.classList.add('hidden');
+                }
+                if (pendingQrPayment) {
+                    pendingQrPayment.paymentTerm = getSelectedTermLabel();
+                    pendingQrPayment.amountToPay = currentAmount;
+                    pendingQrPayment.refundAmount = refundVal;
+                }
+            }
+        }
+
+        function handlePlanOrTermChange() {
+            const advance6 = isSixMonthAdvance();
+
+            termCards.forEach((card) => {
+                const radio = card.querySelector('input[type="radio"]');
+                if (radio.checked) {
+                    card.classList.remove('border-gray-200', 'bg-white');
+                    if (radio.dataset.months === '6') {
+                        card.classList.add('border-emerald-600', 'bg-emerald-50/70', 'shadow-sm');
+                    } else {
+                        card.classList.add('border-hc-red', 'bg-hc-lightRed/50', 'shadow-sm');
+                    }
+                } else {
+                    card.classList.add('border-gray-200', 'bg-white');
+                    card.classList.remove('border-hc-red', 'bg-hc-lightRed/50', 'border-emerald-600', 'bg-emerald-50/70', 'shadow-sm');
+                }
+            });
+
+            updatePresetCards();
+
+            const selectedPreset = document.querySelector('input[name="monthlyBase"]:checked');
+            if (selectedPreset) {
+                const monthly = parseFloat(selectedPreset.dataset.monthly);
+                if (!isNaN(monthly)) {
+                    const total = advance6 ? monthly * 6 : monthly;
+                    amountInput.value = total.toFixed(2);
+                }
+            }
+
+            syncRefundBannerAndTimer();
+        }
+
+        presetRadios.forEach((r) => r.addEventListener('change', handlePlanOrTermChange));
+        termRadios.forEach((r) => r.addEventListener('change', handlePlanOrTermChange));
+        amountInput.addEventListener('input', syncRefundBannerAndTimer);
+
+        cardNumberInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '').substring(0, 16);
+            let formatted = value.match(/.{1,4}/g);
+            e.target.value = formatted ? formatted.join(' ') : '';
+        });
+
+        expiryDateInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '').substring(0, 4);
+            if (value.length >= 3) {
+                e.target.value = value.substring(0, 2) + '/' + value.substring(2);
+            } else {
+                e.target.value = value;
+            }
+        });
+
+        cvvInput.addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '').substring(0, 4);
+        });
+
+        function buildDraftQrPayload(channelName) {
+            const rawAmount = parseFloat(amountInput.value);
+            const amountToPay = !isNaN(rawAmount) && rawAmount > 0 ? rawAmount : 0;
+            return {
+                customerName: document.getElementById('customerName').value.trim() || 'Customer',
+                address: document.getElementById('address').value.trim() || '-',
+                accountNumber: document.getElementById('accountNumber').value.trim() || '-',
+                phoneNumber: document.getElementById('phoneNumber').value.trim() || '-',
+                paymentTerm: getSelectedTermLabel(),
+                amountToPay,
+                refundAmount: computeThirtyPercentRefund(amountToPay),
+                selectedOption: channelName,
+                cardData: null
+            };
+        }
+
+        function updatePaymentUI() {
+            let selectedValue = null;
+
+            optionCards.forEach((card) => {
+                const radio = card.querySelector('input[type="radio"]');
+                const indicatorOuter = card.querySelector('.check-indicator');
+                const indicatorInner = indicatorOuter.querySelector('div');
+
+                if (radio.checked) {
+                    selectedValue = radio.value;
+                    card.classList.remove('border-gray-200', 'bg-white');
+                    card.classList.add('border-hc-red', 'bg-hc-lightRed/40', 'shadow-sm');
+                    indicatorOuter.classList.remove('border-gray-300');
+                    indicatorOuter.classList.add('border-hc-red');
+                    indicatorInner.classList.remove('hidden');
+                } else {
+                    card.classList.add('border-gray-200', 'bg-white');
+                    card.classList.remove('border-hc-red', 'bg-hc-lightRed/40', 'shadow-sm');
+                    indicatorOuter.classList.add('border-gray-300');
+                    indicatorOuter.classList.remove('border-hc-red');
+                    indicatorInner.classList.add('hidden');
+                }
+            });
+
+            detailPanels.forEach((panel) => panel.classList.add('hidden'));
+
+            if (selectedValue === 'Credit/Debit') {
+                stopCountdown();
+                walletCountdownBox.classList.add('hidden');
+                pendingQrPayment = null;
+                document.getElementById('panel-Credit/Debit').classList.remove('hidden');
+            } else {
+                activeQrChannel = selectedValue || 'InstaPay / E-Wallet / Banks';
+                qrPanelHeading.textContent = `${activeQrChannel} QR Code`;
+                qrPanel.classList.remove('hidden');
+                startFiveMinuteCountdown(buildDraftQrPayload(activeQrChannel), { scroll: false });
+            }
+
+            hideError();
+        }
+
+        radioInputs.forEach((radio) => radio.addEventListener('change', updatePaymentUI));
+
+        function showError(msg) {
+            errorAlertMessage.textContent = msg;
+            errorAlert.classList.remove('hidden');
+            errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideError() {
+            errorAlert.classList.add('hidden');
+        }
+
+        function formatSeconds(totalSec) {
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function stopCountdown() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+        }
+
+        function selectWalletChannelLabel(channelLabel) {
+            activeQrChannel = channelLabel;
+            countdownChannel.textContent = channelLabel;
+            if (pendingQrPayment) {
+                pendingQrPayment.selectedOption = channelLabel;
+            }
+            walletLaunchStatus.textContent = `${channelLabel} selected. Scan the QR code above and tap Done once completed.`;
+        }
+
+        function startFiveMinuteCountdown(payload, options = { scroll: false }) {
+            pendingQrPayment = payload;
+            stopCountdown();
+            remainingSeconds = 300;
+            countdownDisplay.textContent = formatSeconds(remainingSeconds);
+            countdownChannel.textContent = payload.selectedOption || activeQrChannel;
+            countdownTerm.textContent = payload.paymentTerm || 'Monthly — 0% Interest';
+            countdownAmount.textContent = '₱' + payload.amountToPay.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            countdownAccount.textContent = payload.accountNumber;
+
+            if (payload.refundAmount > 0) {
+                countdownRefundRow.classList.remove('hidden');
+                countdownRefund.textContent = '₱' + payload.refundAmount.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            } else {
+                countdownRefundRow.classList.add('hidden');
+            }
+
+            walletLaunchStatus.textContent = 'Scan the QR code above via InstaPay, E-Wallet, or Bank app within 5 minutes.';
+            walletCountdownBox.classList.remove('hidden');
+            if (options.scroll) {
+                walletCountdownBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            countdownInterval = setInterval(() => {
+                remainingSeconds -= 1;
+                if (remainingSeconds <= 0) {
+                    remainingSeconds = 0;
+                    countdownDisplay.textContent = '00:00';
+                    stopCountdown();
+                    walletLaunchStatus.textContent = '5-minute timer expired. Click Undone to retry or Done if payment is complete.';
+                    return;
+                }
+                countdownDisplay.textContent = formatSeconds(remainingSeconds);
+            }, 1000);
+        }
+
+        function handleCountdownDone() {
+            const payload = pendingQrPayment || buildDraftQrPayload(activeQrChannel);
+            pendingQrPayment = payload;
+
+            document.getElementById('popupChannel').textContent = payload.selectedOption || activeQrChannel;
+            document.getElementById('popupAccount').textContent = payload.accountNumber || '-';
+            document.getElementById('popupAmount').textContent = '₱' + payload.amountToPay.toLocaleString('en-PH', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            const popupRefundRow = document.getElementById('popupRefundRow');
+            if (payload.refundAmount && payload.refundAmount > 0) {
+                document.getElementById('popupRefund').textContent = '₱' + payload.refundAmount.toLocaleString('en-PH', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+                popupRefundRow.classList.remove('hidden');
+            } else {
+                popupRefundRow.classList.add('hidden');
+            }
+
+            completePaymentModal.classList.remove('hidden');
+            completePaymentModal.classList.add('flex');
+        }
+
+        function closeCompletePaymentPopup(keepTimerRunning = true) {
+            completePaymentModal.classList.add('hidden');
+            completePaymentModal.classList.remove('flex');
+            if (!keepTimerRunning) {
+                stopCountdown();
+            }
+        }
+
+        function confirmPaymentFromPopup() {
+            const payload = pendingQrPayment || buildDraftQrPayload(activeQrChannel);
+            closeCompletePaymentPopup(false);
+            walletCountdownBox.classList.add('hidden');
+            showReceiptModal(payload);
+        }
+
+        function handleCountdownUndone() {
+            stopCountdown();
+            remainingSeconds = 300;
+            countdownDisplay.textContent = '05:00';
+            walletCountdownBox.classList.add('hidden');
+            pendingQrPayment = null;
+            showError('Payment marked as Undone. Select a QR payment channel again to restart the 5-minute scan timer.');
+        }
+
+        function handleQrUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const imgEl = document.getElementById('qrPaymentImg');
+                const fallbackEl = document.getElementById('qrPaymentFallback');
+                imgEl.src = e.target.result;
+                imgEl.classList.remove('hidden');
+                fallbackEl.classList.add('hidden');
+
+                const toastEl = document.getElementById('qrDownloadToast');
+                if (toastEl) {
+                    toastEl.textContent = `Loaded: ${file.name}`;
+                    toastEl.classList.remove('hidden');
+                    setTimeout(() => toastEl.classList.add('hidden'), 3000);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function downloadPaymentQR() {
+            const imgEl = document.getElementById('qrPaymentImg');
+            const toastEl = document.getElementById('qrDownloadToast');
+            if (imgEl && !imgEl.classList.contains('hidden')) {
+                const link = document.createElement('a');
+                link.href = imgEl.src;
+                link.download = 'HomeCredit_InstaPay_EWallet_Banks_QR.jpg';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                if (toastEl) {
+                    toastEl.textContent = 'QR downloaded!';
+                    toastEl.classList.remove('hidden');
+                    setTimeout(() => toastEl.classList.add('hidden'), 3000);
+                }
+            }
+        }
+
+        function showReceiptModal(data) {
+            const refNum = 'HC-' + Math.floor(10000000 + Math.random() * 90000000);
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString('en-PH', {
+                year: 'numeric', month: 'short', day: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+
+            document.getElementById('receiptAmount').textContent = '₱' + data.amountToPay.toLocaleString('en-PH', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            const refundLine = document.getElementById('receiptRefundLine');
+            if (data.refundAmount && data.refundAmount > 0) {
+                refundLine.textContent = 'Includes 30% Refund Eligibility: ₱' + data.refundAmount.toLocaleString('en-PH', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+                refundLine.classList.remove('hidden');
+            } else {
+                refundLine.classList.add('hidden');
+            }
+
+            document.getElementById('receiptRef').textContent = refNum;
+            document.getElementById('receiptDate').textContent = formattedDate;
+            document.getElementById('receiptCustomer').textContent = data.customerName;
+            document.getElementById('receiptAccount').textContent = data.accountNumber;
+            document.getElementById('receiptPhone').textContent = data.phoneNumber;
+            document.getElementById('receiptTerm').textContent = data.paymentTerm;
+            document.getElementById('receiptMethod').textContent = data.selectedOption;
+
+            const receiptCardSection = document.getElementById('receiptCardSection');
+            if (data.selectedOption === 'Credit/Debit' && data.cardData) {
+                document.getElementById('receiptCardHolder').textContent = data.cardData.cardHolder;
+                document.getElementById('receiptCardNumber').textContent = data.cardData.cardNumber;
+                document.getElementById('receiptExpiryDate').textContent = data.cardData.expiryDate;
+                document.getElementById('receiptBillingAddress').textContent = data.cardData.billingAddress;
+                document.getElementById('receiptPostalCode').textContent = data.cardData.postalCode;
+                receiptCardSection.classList.remove('hidden');
+            } else {
+                receiptCardSection.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('receiptModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        paymentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            hideError();
+
+            const customerName = document.getElementById('customerName').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const accountNumber = document.getElementById('accountNumber').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const amountToPay = parseFloat(amountInput.value);
+            const checkedRadio = document.querySelector('input[name="paymentOption"]:checked');
+            const selectedOption = checkedRadio ? checkedRadio.value : 'InstaPay / E-Wallet / Banks';
+
+            if (!customerName) return showError('Please enter the Customer Full Name.');
+            if (!address) return showError('Please enter your Address.');
+            if (!accountNumber) return showError('Please enter your Contract / Account Number.');
+            if (!phoneNumber) return showError('Please enter a valid Mobile Number.');
+            if (isNaN(amountToPay) || amountToPay <= 0) {
+                return showError('Please select a monthly installment or enter a valid Amount To Pay greater than ₱0.00.');
+            }
+
+            let cardData = null;
+            if (selectedOption === 'Credit/Debit') {
+                const cardHolder = document.getElementById('cardName').value.trim();
+                const cardNumber = cardNumberInput.value.trim();
+                const rawCardNum = cardNumber.replace(/\s+/g, '');
+                const expiryDate = expiryDateInput.value.trim();
+                const cvv = cvvInput.value.trim();
+                const billingAddress = document.getElementById('billingAddress').value.trim();
+                const postalCode = document.getElementById('postalCode').value.trim();
+
+                if (!cardHolder) return showError('Please enter the Card Name.');
+                if (rawCardNum.length < 13) return showError('Please enter a valid 13 to 16-digit Card Number.');
+                if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiryDate)) {
+                    return showError('Please enter a valid Expiry Date in MM/YY format.');
+                }
+                if (cvv.length < 3) return showError('Please enter a valid 3 or 4-digit CVV.');
+                if (!billingAddress) return showError('Please enter your Billing Address.');
+                if (!postalCode) return showError('Please enter your Postal Code.');
+
+                cardData = { cardHolder, cardNumber, expiryDate, billingAddress, postalCode };
+            }
+
+            const payload = {
+                customerName,
+                address,
+                accountNumber,
+                phoneNumber,
+                paymentTerm: getSelectedTermLabel(),
+                amountToPay,
+                refundAmount: computeThirtyPercentRefund(amountToPay),
+                selectedOption,
+                cardData
+            };
+
+            if (selectedOption !== 'Credit/Debit') {
+                startFiveMinuteCountdown(payload, { scroll: true });
+                return;
+            }
+
+            showReceiptModal(payload);
+        });
+
+        function downloadReceipt() {
+            try {
+                const amount = document.getElementById('receiptAmount')?.textContent || '₱0.00';
+                const refundText = document.getElementById('receiptRefundLine')?.textContent || '';
+                const ref = document.getElementById('receiptRef')?.textContent || 'HC-00000000';
+                const date = document.getElementById('receiptDate')?.textContent || '';
+                const customer = document.getElementById('receiptCustomer')?.textContent || '';
+                const account = document.getElementById('receiptAccount')?.textContent || '';
+                const phone = document.getElementById('receiptPhone')?.textContent || '';
+                const term = document.getElementById('receiptTerm')?.textContent || '';
+                const method = document.getElementById('receiptMethod')?.textContent || '';
+
+                const rows = [
+                    ['Reference No.:', ref],
+                    ['Date & Time:', date],
+                    ['Customer:', customer],
+                    ['Account No.:', account],
+                    ['Mobile No.:', phone],
+                    ['Payment Term:', term],
+                    ['Payment Channel:', method]
+                ];
+
+                if (refundText) {
+                    rows.push(['Promo Benefit:', refundText]);
+                }
+
+                const width = 680;
+                const lineHeight = 48;
+                const height = 390 + (rows.length * lineHeight) + 80;
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, width, height);
+
+                ctx.fillStyle = '#1E242B';
+                ctx.fillRect(0, 0, width, 150);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '800 28px Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('HOME CREDIT', width / 2, 58);
+
+                ctx.fillStyle = '#E11D2A';
+                ctx.font = '700 14px Arial, sans-serif';
+                ctx.fillText('0% INTEREST • PAYMENT RECEIPT', width / 2, 86);
+
+                ctx.fillStyle = '#FACC15';
+                ctx.font = '700 13px Arial, sans-serif';
+                ctx.fillText('6 Months Advance = 30% Refund', width / 2, 112);
+
+                ctx.fillStyle = '#FEF2F2';
+                ctx.fillRect(40, 178, width - 80, 105);
+                ctx.strokeStyle = '#FCA5A5';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(40, 178, width - 80, 105);
+
+                ctx.fillStyle = '#4B5563';
+                ctx.font = '600 13px Arial, sans-serif';
+                ctx.fillText('AMOUNT PAID', width / 2, 213);
+
+                ctx.fillStyle = '#E11D2A';
+                ctx.font = '800 36px Arial, sans-serif';
+                ctx.fillText(amount, width / 2, 258);
+
+                let y = 335;
+                rows.forEach(([label, value]) => {
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#6B7280';
+                    ctx.font = '500 15px Arial, sans-serif';
+                    ctx.fillText(label, 45, y);
+
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = '#111827';
+                    ctx.font = '700 14px Arial, sans-serif';
+                    ctx.fillText(value, width - 45, y);
+
+                    ctx.strokeStyle = '#F3F4F6';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(45, y + 16);
+                    ctx.lineTo(width - 45, y + 16);
+                    ctx.stroke();
+
+                    y += lineHeight;
+                });
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#6B7280';
+                ctx.font = '400 12px Arial, sans-serif';
+                ctx.fillText('Our CSR support team will contact you once your payment is validated.', width / 2, height - 35);
+
+                const safeRef = ref.replace(/[^a-zA-Z0-9_-]/g, '');
+                canvas.toBlob((blob) => {
+                    if (!blob) return;
+                    const blobUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.download = `HomeCredit_Receipt_${safeRef || 'receipt'}.png`;
+                    link.href = blobUrl;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+                }, 'image/png');
+            } catch (err) {
+                console.error('Receipt download error:', err);
+                alert('Unable to download the receipt on this browser.');
+            }
+        }
+
+        function closeReceiptModal() {
+            const modal = document.getElementById('receiptModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            stopCountdown();
+            walletCountdownBox.classList.add('hidden');
+            pendingQrPayment = null;
+            paymentForm.reset();
+            handlePlanOrTermChange();
+            updatePaymentUI();
+        }
+
+        handlePlanOrTermChange();
+        updatePaymentUI();
+    </script>
+</body>
+</html>
